@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Online Movies — Yangi film</title>
+	{% load static %}
+	<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+	<div class="container">
+		<div class="header">
+			<div class="brand">
+				<div class="logo">OM</div>
+				<div>
+					<h2 style="margin:0">Yangi film qo'shish</h2>
+				</div>
+
+				{% if form.errors %}
+					<div style="color:red; margin-top:10px;">
+						{{ form.errors }}
+					</div>
+				{% endif %}
+
+			</div>
+
+			<div class="nav">
+				<a href="{% url 'home' %}" class="small-btn">Orqaga</a>
+			</div>
+		</div>
+
+		<div class="form-card">
+			<form action="{% url 'create' %}" method="post" enctype="multipart/form-data">
+				{% csrf_token %}
+
+				<div class="form-row">
+					<div class="field">
+						<label for="title">Sarlavha</label>
+						<input id="title" name="title" type="text" required>
+					</div>
+
+					<div class="field">
+						<label for="year">Yil</label>
+						<input id="year" name="year" type="number" min="1888" max="2100">
+					</div>
+				</div>
+
+
+				<div class="field">
+					<label for="genre">Janr</label>
+					<input id="genre" name="genre" type="text">
+				</div>
+
+				<div class="field">
+					<label for="during">Davomiyligi</label>
+					<input id="during" name="during" type="text">
+				</div>
+
+				<div class="field">
+					<label for="desc">Tavsif</label>
+					<textarea id="desc" name="desc"></textarea>
+				</div>
+
+				<div class="field">
+					<label for="rejisor">Rejissor</label>
+					<input id="rejisor" name="rejisor" type="text">
+				</div>
+
+				<div class="field">
+					<label for="actor">Aktorlar</label>
+					<textarea id="actor" name="actor"></textarea>
+				</div>
+
+				<div class="field">
+					<label for="poster">Poster (rasm)</label>
+					<input id="poster" name="poster" type="file" accept="image/*">
+				</div>
+
+				<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+					<a href="{% url 'home' %}" class="small-btn">Bekor qilish</a>
+					<button class="button" type="submit">Saqlash</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+
+</html>

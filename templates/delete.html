@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>O'chirishni tasdiqlash</title>
+  {%  load static %}
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">OM</div>
+        <div>
+          <h2 style="margin:0">Filmni o'chirish</h2>
+        </div>
+      </div>
+      <div class="nav"><a href="/" class="small-btn">Orqaga</a></div>
+    </div>
+
+    <div class="form-card">
+      <div class="warn">
+        <h3 style="margin:0">Diqqat!</h3>
+        <p style="margin:8px 0 0">
+          Siz quyidagi filmni o'chirmoqchisiz — bu amal qaytarilmas bo'lishi mumkin.
+        </p>
+      </div>
+      <div style="margin-top:16px">
+        <p><strong>{{ movie.title }}</strong> — {{  movie.year }} · {{ movie.genre }}</p>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <a href="{% url 'home' %}" class="small-btn">Bekor qilish</a>
+
+          <form action="{% url 'delete' movie.id %}" method="post" style="display:inline" id="deleteForm">
+            {% csrf_token %}
+
+            <button class="button" type="submit">Ha, o'chirish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

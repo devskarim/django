@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>{{ movie.title }}</title>
+	{% load static %}
+	<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+	<div class="container">
+		<div class="header">
+			<div class="brand">
+				<div class="logo">OM</div>
+				<div>
+					<h2 style="margin:0">{{ movie.title }}</h2>
+					<div style="color:var(--muted);font-size:13px">{{ movie.year }} · {{ movie.genre }}</div>
+				</div> 
+			</div>
+			<div class="nav"><a href="{% url 'main' %}" class="small-btn">Ro'yxat</a></div>
+		</div>
+
+		<div class="detail-wrap">
+
+			{% if movie.poster %}
+				<img class="poster-large" src=" {{ movie.poster.url }} " alt="Poster">
+			{% else  %}
+				<img class="poster-large" src="https://via.placeholder.com/400x600?text=Poster" alt="Poster">
+			{% endif %}
+			
+			<div>
+				<h3>Tavsif</h3>
+				<p style="color:var(--muted)">{{ movie.desc }}</p>
+ 
+
+				<div class="attr"><strong>Rejissyor:</strong>  {{ movie.rejisor }}</div>
+				<div class="attr"><strong>Akterlar:</strong>  {{ movie.actor }}</div>
+				<div class="attr"><strong>Muddat:</strong>   {{ movie.during }}</div>
+
+
+				<div style="margin-top:18px">
+					<a href="{% url 'update' movie.id %}" class="small-btn">Edit</a>
+					<a href="{% url 'delete' movie.id %}" class="small-btn">Delete</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

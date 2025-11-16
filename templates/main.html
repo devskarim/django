@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+	{% load static %}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Online Movies — Ro'yxat</title>
+	<link rel="stylesheet" href="{% static 'style.css'%}">
+</head>
+
+<body>
+	<div class="container">
+		<div class="header">
+			<div class="brand">
+				<div class="logo">Om</div>
+				<div>
+					<h2 style="margin:0">Online Movies</h2>
+					<div style="color:var(--muted);font-size:13px">Sizning sevimli filmlaringiz</div>
+				</div>
+			</div>
+			<div class="nav">
+				<a class="button" href="{% url 'create' %}" style="color: #fff;">+ Movie qo'shish</a>
+				<a class="button"  href="{% url 'register' %}" style="color: #fff;">Logout</a>
+			</div>
+		</div>
+
+		<div class="grid">
+			{%  for movies in movie %}
+			<div class="card">
+				{% if movies.poster %}
+            <img class="poster" src="{{ movies.poster.url }}" alt="{{ movie.title }}">
+          {% else %}
+            <img class="poster" src="https://via.placeholder.com/400x600?text=Poster" alt="Poster">
+          {% endif %}
+				<h3>{{ movie.title }}</h3>
+				<div class="meta">{{ movies.year }} · {{ movies.genre }} · {{ movies.during }}</div>
+				<p style="color:var(--muted);font-size:14px">Qisqacha tavsif: {{ movies.desc }}</p>
+				<div class="actions">
+					<a class="small-btn" href="{% url 'detail' movies.id %}">View</a>
+					<a class="small-btn" href="{% url 'update' movies.id  %}">Edit</a>
+					<a class="small-btn" href="{% url 'delete' movies.id %}">Delete</a>
+				</div>
+			</div>
+			{% empty  %} 
+			<p>Hozircha kinolar mavjud emas.</p>
+			{% endfor %}
+		</div>
+
+
+		<div class="footer">© Online Movies — barcha huquqlar himoyalangan</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Edit Movie</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="brand">
+            <div class="logo">OM</div>
+            <h2>Filmni tahrirlash</h2>
+        </div>
+        <div class="nav"><a href="{% url 'detail' movie.id %}" class="small-btn">Orqaga</a></div>
+    </div>
+
+    <div class="form-card">
+        <form action="{% url 'update' movie.id %}" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="field">
+                <label for="title">{{ form.title.label }}</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="field">
+                <label for="year">{{ form.year.label }}</label>
+                {{ form.year }}
+                {{ form.year.errors }}
+            </div>
+
+            <div class="field">
+                <label for="genre">{{ form.genre.label }}</label>
+                {{ form.genre }}
+                {{ form.genre.errors }}
+            </div>
+
+            <div class="field">
+                <label for="during">{{ form.during.label }}</label>
+                {{ form.during }}
+                {{ form.during.errors }}
+            </div>
+
+            <div class="field">
+                <label for="desc">{{ form.desc.label }}</label>
+                {{ form.desc }}
+                {{ form.desc.errors }}
+            </div>
+
+            <div class="field">
+                <label for="poster">{{ form.poster.label }}</label>
+                {{ form.poster }}
+                {{ form.poster.errors }}
+            </div>
+
+            <div class="field">
+                <label for="rejisor">{{ form.rejisor.label }}</label>
+                {{ form.rejisor }}
+                {{ form.rejisor.errors }}
+            </div>
+
+            <div class="field">
+                <label for="actor">{{ form.actor.label }}</label>
+                {{ form.actor }}
+                {{ form.actor.errors }}
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:12px;">
+                <a href="{% url 'detail' movie.id %}" class="small-btn">Bekor qilish</a>
+                <button class="button" type="submit">O'zgartirishni saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
