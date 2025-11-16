@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.so
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# Environment variables
+.env
+*.env
+
+# VSCode
+.vscode/
+.history/
+
+# JetBrains / PyCharm
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node (agar frontend bo'lsa)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Build folder
+dist/
+build/
