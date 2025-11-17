@@ -180,14 +180,15 @@
 <body>
     <div class="wrapper">
         <div id="loginForm" class="form-container active">
-            <form>
+            <form action="{% url 'home' %}" method="post">
+                {% csrf_token %}
                 <h2>Login</h2>
                 <div class="input-field">
-                    <input type="text" >
-                    <label>Email yoki Username kiriting</label>
+                    <input type="text" name="username" required>
+                    <label>Username kiriting</label>
                 </div>
                 <div class="input-field">
-                    <input type="password" >
+                    <input type="password" name="password" required>
                     <label>Parolingizni kiriting</label>
                 </div>
                 <div class="forget">

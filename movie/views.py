@@ -3,6 +3,7 @@ from .models import Movie
 from .forms import MovieForm
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
+from django.contrib import messages
 
 def home(request):
     movie = Movie.objects.all()
@@ -10,7 +11,7 @@ def home(request):
     context = {
         "movie": movie
     }
-    return render(request, 'index.html', context=context)
+    return render(request, 'main.html', context=context)
 
 def create_view(request):
     if request.method == "POST":
@@ -99,10 +100,36 @@ def register_view(request):
         password = request.POST.get('password')
         confirm_pass = request.POST.get('confirm_pass')
 
-        print(username, email, password, confirm_pass)
-        
+        if password != confirm_pass: 
+            messages.error(request, "password don't match!")
+            return render(request, 'register.html')
 
+        if User.objects.filter(username=username).exists():
+            messages.error(request, "bunday username mavjud!")
+            return render(request, "register.html") 
+        
+        User.objects.create_user(
+            username = username,
+            email = email,
+            password = password
+        )
+
+        return redirect('main')
+              
     return render(request, 'register.html')
+
+def login_view(request): 
+    if request.method == "POST": 
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user  = authenticate(username=username, password=password)
+        if user:
+            login(request, user)
+            return redirect('main')
+        
+    return render(request, 'login.html') 
+
 
 def forget_password(request): 
     return render(request, 'forget_password.html')
